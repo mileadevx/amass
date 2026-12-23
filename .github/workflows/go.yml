@@ -35,7 +35,7 @@ jobs:
           GOGC: 1
   coverage:
     name: Coverage
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: setup Go
         uses: actions/setup-go@v5
