@@ -11,9 +11,9 @@ jobs:
     name: Test
     strategy:
       matrix:
-        os: [ "self-hosted", "macos-latest", "windows-latest" ]
+        os: [ "ubuntu-latest", "macos-latest", "windows-latest" ]
         go-version: [ "1.24.0" ]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     env:
       CGO_ENABLED: 0
     steps:
@@ -35,7 +35,7 @@ jobs:
           GOGC: 1
   coverage:
     name: Coverage
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: setup Go
         uses: actions/setup-go@v5
